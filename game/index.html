@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petal &amp; Lantern — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">🌸</div>
+    <div class="title"><h1>Petal &amp; Lantern</h1><small>SPOT THE DIFFERENCE · 12 SCENES · 83 DIFFERENCES · 4 WORLDS</small></div>
+    <nav>
+      <button data-view="game" class="on">🎮 Play</button>
+      <button data-view="map">🗺️ Level Map</button>
+      <button data-view="stats">🏆 Stats &amp; Album</button>
+      <button id="dailyBtn">📅 Daily Challenge</button>
+      <button id="soundBtn">🔊 Sound</button>
+    </nav>
+  </header>
+
+  <section id="view-game">
+    <div id="hud">
+      <div class="pill hot"><span>Remaining</span><b id="hRemain">–</b></div>
+      <div class="pill"><span>Found</span><b id="hFound">0 / 0</b></div>
+      <div class="pill" id="pillTime"><span>Time</span><b id="hTime">0:00</b></div>
+      <div class="pill"><span>Score</span><b id="hScore">0</b></div>
+      <div class="pill hot"><span>Combo / Streak</span><b id="hCombo">×0</b></div>
+      <div class="pill"><span>Mistakes</span><b id="hMist">0</b></div>
+      <div class="pill"><span>Hints left</span><b id="hHints">3</b></div>
+      <div class="pill"><span>Accuracy</span><b id="hAcc">100%</b></div>
+    </div>
+    <div id="levelBar">
+      <h2 id="lvName">Level</h2><span class="sub" id="lvSub"></span>
+      <div id="progWrap"><div id="prog"></div></div>
+      <label>Difficulty
+        <select id="diffSel">
+          <option value="easy">🌱 Easy · 5:00 · 5 hints</option>
+          <option value="normal" selected>🌸 Normal · 3:30 · 3 hints</option>
+          <option value="hard">🔥 Hard · 2:30 · 2 hints</option>
+        </select>
+      </label>
+      <button class="btn" id="hintBtn">💡 Hint (H)</button>
+      <button class="btn" id="pauseBtn">⏸ Pause (P)</button>
+      <button class="btn" id="restartBtn">↺ Restart (R)</button>
+    </div>
+    <div id="panels">
+      <div class="panel"><h3><span>◀ ORIGINAL</span><span class="panelCount"></span></h3><div class="stage" id="stageA"></div></div>
+      <div class="panel"><h3><span>CHANGED ▶</span><span class="panelCount"></span></h3><div class="stage" id="stageB"></div></div>
+    </div>
+    <div id="checklist"></div>
+  </section>
+
+  <section id="view-map" hidden>
+    <div class="banner" id="mapBanner"></div>
+    <div class="worlds" id="worlds"></div>
+  </section>
+
+  <section id="view-stats" hidden>
+    <div class="banner" id="statBanner"></div>
+    <h2 class="sec">🏆 Achievements (<span id="achCount"></span>)</h2>
+    <div class="grid" id="achGrid"></div>
+    <h2 class="sec">📖 Collection Album — difference types found</h2>
+    <div class="grid" id="albumGrid"></div>
+    <h2 class="sec">⏱️ Best times &amp; stars by level</h2>
+    <div class="grid" id="bestGrid"></div>
+  </section>
+
+  <footer>Click a difference on either picture · H = hint · P = pause · R = restart · M = mute · Arrow keys move the ring, Enter = click · Progress auto-saves in your browser</footer>
+</div>
+
+<div class="overlay" id="overlay"><div class="card" id="overlayCard"></div></div>
+<div id="toast"></div>
+<script src="game.js"></script>
+</body>
+</html>
