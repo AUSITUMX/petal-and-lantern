@@ -1,4 +1,6 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
+// Petal & Lantern entry (Node 22, standard library only): a 12-scene spot-the-difference game
+// with 83 differences across 4 worlds, stars, achievements, a collection album and daily
+// challenges. The game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
 // screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
